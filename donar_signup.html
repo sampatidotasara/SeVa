@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SeVa Donor Signup</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',Roboto,system-ui,sans-serif;
+}
+
+body{
+background:#f4f7f2;
+}
+
+.navbar{
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:20px 70px;
+border-bottom:2px solid #cfe3d0;
+}
+
+.logo{
+font-size:2rem;
+font-weight:700;
+color:#0b4f3a;
+}
+
+.container{
+height:90vh;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.signup-card{
+width:850px;
+background:white;
+border-radius:20px;
+display:flex;
+box-shadow:0 30px 60px rgba(0,0,0,0.15);
+}
+
+.left-panel{
+flex:1;
+background:#f4f4f4;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+padding:40px;
+}
+
+.left-panel img{
+width:250px;
+}
+
+.right-panel{
+flex:1;
+padding:40px;
+display:flex;
+flex-direction:column;
+gap:15px;
+}
+
+.input-box{
+display:flex;
+align-items:center;
+background:#f9f9f9;
+padding:12px;
+border-radius:8px;
+}
+
+.input-box i{
+margin-right:10px;
+}
+
+.input-box input, textarea{
+border:none;
+outline:none;
+width:100%;
+background:transparent;
+font-family:inherit;
+}
+
+.signup-btn{
+padding:14px;
+border:none;
+background:#2c9e63;
+color:white;
+border-radius:8px;
+cursor:pointer;
+}
+
+.signup-btn:hover{
+background:#0b4f3a;
+}
+
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+<div class="logo">SeVa</div>
+</nav>
+
+<div class="container">
+
+<div class="signup-card">
+
+<div class="left-panel">
+<img src="abc1.gif">
+<p>Share food. Reduce waste.</p>
+</div>
+
+<div class="right-panel">
+
+<h2>Create Account</h2>
+
+<form method="POST" action="donor_signup.php">
+
+<div class="input-box">
+<i class="fa fa-user"></i>
+<input type="text" name="name" placeholder="Name" required>
+</div>
+
+<div class="input-box">
+<i class="fa fa-phone"></i>
+<input type="text" name="contact" placeholder="Contact">
+</div>
+
+<div class="input-box">
+<i class="fa fa-location-dot"></i>
+<textarea name="address" placeholder="Address"></textarea>
+</div>
+
+<div class="input-box">
+<i class="fa fa-envelope"></i>
+<input type="email" name="email" placeholder="Email" required>
+</div>
+
+<div class="input-box">
+<i class="fa fa-lock"></i>
+<input type="password" name="password" placeholder="Password" required>
+</div>
+
+<div class="input-box">
+<i class="fa fa-lock"></i>
+<input type="password" name="confirm_password" placeholder="Confirm Password" required>
+</div>
+
+<button type="submit" class="signup-btn">Sign Up</button>
+
+</form>
+
+</div>
+</div>
+</div>
+
+</body>
+</html>

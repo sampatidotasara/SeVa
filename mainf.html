@@ -1,0 +1,404 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SeVa · Food Waste Management</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',Roboto,system-ui,sans-serif;
+}
+
+body{
+background:#f4f7f2;
+color:#1e2f23;
+scroll-behavior:smooth;
+}
+
+/* NAVBAR */
+
+.navbar{
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:20px 70px;
+border-bottom:2px solid #cfe3d0;
+background:#f4f7f2;
+}
+
+.logo{
+font-size:2.5rem;
+font-weight:700;
+background:linear-gradient(45deg,#0b4f3a,#2c9e63,#7ed957);
+background-size:300%;
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+animation:logoGlow 5s infinite linear;
+}
+
+@keyframes logoGlow{
+0%{background-position:0%}
+50%{background-position:100%}
+100%{background-position:0%}
+}
+
+.nav-links{
+display:flex;
+gap:40px;
+}
+
+.nav-links a{
+text-decoration:none;
+color:#1d4235;
+font-weight:500;
+}
+
+.nav-right{
+display:flex;
+gap:10px;
+align-items:center;
+}
+
+.auth-btn{
+padding:8px 18px;
+border-radius:40px;
+border:2px solid #0b4f3a;
+background:white;
+color:#0b4f3a;
+font-weight:600;
+cursor:pointer;
+}
+
+.signup{
+background:#e27c3d;
+border:none;
+color:white;
+}
+
+/* HERO */
+
+.hero{
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 120px;
+gap:40px;
+}
+
+.hero-left{
+flex:1;
+max-width:550px;
+}
+
+.spooky{
+font-size:3.2rem;
+font-weight:800;
+margin-bottom:30px;
+background:linear-gradient(45deg,#0b4f3a,#2c9e63,#7ed957);
+background-size:300%;
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+animation:gradientMove 6s linear infinite,floatText 4s ease-in-out infinite;
+}
+
+@keyframes gradientMove{
+0%{background-position:0%}
+100%{background-position:100%}
+}
+
+@keyframes floatText{
+0%{transform:translateY(0)}
+50%{transform:translateY(-6px)}
+100%{transform:translateY(0)}
+}
+
+.hero-desc{
+font-size:1.2rem;
+line-height:1.7;
+color:#3d6249;
+margin-bottom:35px;
+}
+
+.donate-btn{
+background:#e27c3d;
+border:none;
+color:white;
+font-size:1.2rem;
+padding:16px 40px;
+border-radius:60px;
+cursor:pointer;
+font-weight:700;
+display:inline-flex;
+align-items:center;
+gap:10px;
+}
+
+.hero-right img{
+width:520px;
+border-radius:25px;
+box-shadow:0 25px 50px rgba(0,0,0,0.15),25px 25px 0 #d2e8d2;
+animation:heroImage 6s ease-in-out infinite;
+}
+
+@keyframes heroImage{
+0%{transform:translateY(0)}
+50%{transform:translateY(-18px)}
+100%{transform:translateY(0)}
+}
+
+/* ABOUT */
+
+.about{
+padding:120px;
+}
+
+.about-container{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:80px;
+}
+
+.about-left img{
+width:520px;
+border-radius:25px;
+box-shadow:0 25px 50px rgba(0,0,0,0.15),25px 25px 0 #d2e8d2;
+}
+
+.about-right h2{
+font-size:2.6rem;
+color:#0b4f3a;
+margin-bottom:20px;
+}
+
+.about-right p{
+font-size:1.15rem;
+line-height:1.8;
+color:#4b6357;
+}
+
+/* WHAT WE DO */
+
+.what{
+padding:120px;
+text-align:center;
+}
+
+.what-title{
+font-size:2.6rem;
+color:#0b4f3a;
+margin-bottom:60px;
+}
+
+.what-container{
+display:flex;
+justify-content:center;
+gap:60px;
+flex-wrap:wrap;
+}
+
+.what-card{
+width:300px;
+background:white;
+padding:40px;
+border-radius:20px;
+box-shadow:0 20px 40px rgba(0,0,0,0.08);
+transition:0.3s;
+}
+
+.what-card:hover{
+transform:translateY(-10px);
+}
+
+.what-card i{
+font-size:42px;
+color:#2c9e63;
+margin-bottom:20px;
+}
+
+/* WHY SEVA EXISTS */
+
+.mission{
+padding:120px;
+}
+
+.mission h2{
+font-size:3rem;
+color:#2c9e63;
+font-weight:800;
+margin-bottom:30px;
+}
+
+.mission-container{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:80px;
+}
+
+.problem-list{
+display:flex;
+flex-direction:column;
+gap:20px;
+}
+
+.problem-btn{
+padding:16px 22px;
+border:none;
+background:white;
+border-radius:12px;
+cursor:pointer;
+font-weight:600;
+box-shadow:0 10px 20px rgba(0,0,0,0.08);
+}
+
+.problem-btn.active{
+background:#2c9e63;
+color:white;
+}
+
+.mission-right img{
+width:500px;
+border-radius:20px;
+}
+
+/* IMPACT */
+
+.impact{
+padding:120px;
+display:flex;
+justify-content:center;
+}
+
+.impact-container{
+display:flex;
+gap:80px;
+max-width:1100px;
+}
+
+.heart{
+font-size:32px;
+margin-bottom:10px;
+}
+
+.counter{
+font-size:4rem;
+font-weight:800;
+margin:20px 0;
+}
+
+.quote-box{
+background:#f1f1f1;
+padding:40px;
+border-radius:16px;
+max-width:420px;
+line-height:1.6;
+}
+
+/* FOOTER */
+
+.footer{
+padding:120px 20px;
+text-align:center;
+}
+
+.footer-btn{
+padding:16px 40px;
+border:none;
+border-radius:40px;
+background:white;
+cursor:pointer;
+box-shadow:0 10px 25px rgba(0,0,0,0.12);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+<div class="logo">SeVa</div>
+
+<div class="nav-links">
+<a href="#about">About</a>
+<a href="#what">Our Solution</a>
+<a href="#mission">Why SeVa Exists</a>
+</div>
+
+<div class="nav-right">
+
+<button class="auth-btn signup"
+onclick="window.location.href='donor_signup.html'">
+Sign Up
+</button>
+
+<button class="auth-btn"
+onclick="window.location.href='donor_login.html'">
+Sign In
+</button>
+
+<button class="donate-btn"
+onclick="window.location.href='donor_signup.html'">
+<i class="fa-solid fa-hand-holding-heart"></i> Donate Now
+</button>
+
+</div>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero" id="hero">
+
+<div class="hero-left">
+
+<h1 class="spooky">Waste Less. Feed More.</h1>
+
+<p class="hero-desc">
+SeVa helps connect donors, NGOs, and volunteers to distribute surplus food.
+</p>
+
+<button class="donate-btn"
+onclick="window.location.href='donor_signup.html'">
+<i class="fa-solid fa-hand-holding-heart"></i> Donate Now
+</button>
+
+</div>
+
+<div class="hero-right">
+<img src="food.png">
+</div>
+
+</section>
+
+<!-- Remaining sections unchanged -->
+
+<script>
+
+function scrollToHero(){
+document.getElementById("hero").scrollIntoView({
+behavior:"smooth"
+});
+}
+
+</script>
+
+</body>
+</html>
+```
+

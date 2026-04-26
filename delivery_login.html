@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SeVa Delivery Login</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, sans-serif;
+}
+body {
+    background: #f4f7f2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+.login-card {
+    background: white;
+    border-radius: 20px;
+    width: 450px;
+    padding: 40px;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+}
+.logo {
+    font-size: 2rem;
+    font-weight: 700;
+    text-align: center;
+    background: linear-gradient(45deg, #0b4f3a, #2c9e63);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 30px;
+}
+h2 {
+    color: #0b4f3a;
+    margin-bottom: 25px;
+    text-align: center;
+}
+.input-box {
+    display: flex;
+    align-items: center;
+    background: #f9f9f9;
+    padding: 12px 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    border: 1px solid #e2e8f0;
+}
+.input-box:focus-within {
+    border-color: #2c9e63;
+    box-shadow: 0 0 0 3px rgba(44,158,99,0.1);
+    background: white;
+}
+.input-box i {
+    margin-right: 12px;
+    color: #2c9e63;
+    width: 20px;
+}
+.input-box input {
+    border: none;
+    outline: none;
+    width: 100%;
+    background: transparent;
+    font-size: 1rem;
+}
+.login-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    background: #2c9e63;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    margin-top: 10px;
+    transition: 0.3s;
+}
+.login-btn:hover {
+    background: #0b4f3a;
+}
+.signup-link {
+    text-align: center;
+    margin-top: 20px;
+    color: #4a5568;
+}
+.signup-link a {
+    color: #2c9e63;
+    text-decoration: none;
+    font-weight: 600;
+}
+.back-link {
+    text-align: center;
+    margin-top: 15px;
+}
+.back-link a {
+    color: #718096;
+    text-decoration: none;
+}
+</style>
+</head>
+<body>
+<div class="login-card">
+    <div class="logo">SeVa</div>
+    <h2>Delivery Partner Login</h2>
+    <form method="POST" action="delivery_login.php">
+        <div class="input-box">
+            <i class="fa fa-envelope"></i>
+            <input type="email" name="email" placeholder="Email Address" required>
+        </div>
+        <div class="input-box">
+            <i class="fa fa-lock"></i>
+            <input type="password" name="password" placeholder="Password" required>
+        </div>
+        <button type="submit" class="login-btn">Login</button>
+    </form>
+    <div class="signup-link">Don't have an account? <a href="delivery_signup.html">Sign up here</a></div>
+    <div class="back-link"><a href="main.html"><i class="fa fa-arrow-left"></i> Back to Home</a></div>
+</div>
+</body>
+</html>

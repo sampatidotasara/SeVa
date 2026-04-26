@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SeVa - Food Waste Management</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial, Helvetica, sans-serif;
+background:#0f172a;
+color:white;
+overflow-x:hidden;
+}
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+z-index:-1;
+}
+
+/* NAVBAR */
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 80px;
+}
+
+.logo{
+font-size:26px;
+font-weight:bold;
+color:#38bdf8;
+}
+
+.center a{
+margin:0 15px;
+text-decoration:none;
+color:white;
+}
+
+.right a{
+margin-left:20px;
+padding:8px 15px;
+border:1px solid #38bdf8;
+border-radius:5px;
+text-decoration:none;
+color:white;
+}
+
+.right a:hover{
+background:#38bdf8;
+color:black;
+}
+
+/* HERO */
+
+.hero{
+display:flex;
+justify-content:center;
+padding:120px 80px;
+text-align:center;
+}
+
+.hero h1{
+font-size:50px;
+max-width:700px;
+}
+
+.hero p{
+color:#cbd5f5;
+font-size:18px;
+}
+
+/* JOURNEY */
+
+.journey{
+text-align:center;
+padding:100px 20px;
+}
+
+.journey h2{
+font-size:40px;
+}
+
+/* FEATURES */
+
+.features{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:30px;
+padding:60px;
+}
+
+.card{
+width:250px;
+padding:25px;
+background:rgba(255,255,255,0.08);
+border-radius:10px;
+backdrop-filter:blur(6px);
+transition:0.4s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+background:rgba(255,255,255,0.15);
+}
+
+/* IMPACT */
+
+.impact{
+padding:100px 80px;
+}
+
+.impact-container{
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.impact-left{
+max-width:500px;
+}
+
+.counter{
+font-size:60px;
+color:#38bdf8;
+margin:20px 0;
+font-weight:bold;
+}
+
+.impact-right{
+width:350px;
+font-size:22px;
+color:#38bdf8;
+font-style:italic;
+opacity:1;
+transition:opacity 0.8s;
+}
+
+/* CTA */
+
+.cta{
+text-align:center;
+padding:100px;
+background:#020617;
+}
+
+.cta h2{
+font-size:35px;
+}
+
+.btn{
+display:inline-block;
+margin-top:20px;
+padding:12px 25px;
+background:#6366f1;
+border-radius:6px;
+text-decoration:none;
+color:white;
+}
+
+.btn:hover{
+background:#4f46e5;
+}
+
+/* FOOTER */
+
+footer{
+text-align:center;
+padding:20px;
+background:#020617;
+}
+
+</style>
+</head>
+
+
+<body>
+
+<canvas id="canvas"></canvas>
+
+<!-- NAVBAR -->
+
+<nav>
+
+<div class="logo">SeVa</div>
+
+<div class="center">
+<a href="#">Features</a>
+</div>
+
+<div class="right">
+<a href="#">Sign Up</a>
+<a href="#">Login</a>
+</div>
+
+</nav>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div>
+
+<h1>Together we can turn surplus food into hope.</h1>
+
+<p>
+SeVa helps connect donors, NGOs, and volunteers to distribute
+surplus food to those in need.
+</p>
+
+<p>
+Every shared meal reduces waste and brings hope to someone’s day.
+</p>
+
+</div>
+
+</section>
+
+
+<!-- JOURNEY -->
+
+<section class="journey">
+
+<h2>Begin Your Journey</h2>
+
+<p>
+Join a community committed to reducing food waste and helping people in need.
+</p>
+
+</section>
+
+
+<!-- FEATURES -->
+
+<section class="features">
+
+<div class="card">
+<h3>Easy Food Donation</h3>
+<p>Quickly share surplus food details.</p>
+</div>
+
+<div class="card">
+<h3>Smart Location Matching</h3>
+<p>Connect donors with nearby NGOs.</p>
+</div>
+
+<div class="card">
+<h3>Real-Time Alerts</h3>
+<p>Instant notifications for NGOs.</p>
+</div>
+
+<div class="card">
+<h3>Volunteer Pickup</h3>
+<p>Volunteers collect and deliver food.</p>
+</div>
+
+</section>
+
+
+<!-- IMPACT SECTION -->
+
+<section class="impact">
+
+<div class="impact-container">
+
+<div class="impact-left">
+
+<h2>Feeding Communities. Reducing Waste.</h2>
+
+<p>Join our growing community.</p>
+
+<div class="counter" id="counter">0</div>
+
+<p>Meals shared and counting.</p>
+
+</div>
+
+<div class="impact-right">
+
+<p id="impactQuotes"></p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- CTA -->
+
+<section class="cta">
+
+<h2>Start Making a Difference Today</h2>
+
+<a class="btn">Sign Up For Free</a>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+© 2026 SeVa by Sampati Dotasara. All Rights Reserved.
+
+</footer>
+
+
+<script>
+
+/* PARTICLE BACKGROUND */
+
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles=[];
+
+class Particle{
+
+constructor(){
+this.x=Math.random()*canvas.width;
+this.y=Math.random()*canvas.height;
+this.size=2;
+this.speedX=Math.random()-0.5;
+this.speedY=Math.random()-0.5;
+}
+
+update(){
+this.x+=this.speedX;
+this.y+=this.speedY;
+}
+
+draw(){
+ctx.fillStyle="#38bdf8";
+ctx.beginPath();
+ctx.arc(this.x,this.y,this.size,0,Math.PI*2);
+ctx.fill();
+}
+
+}
+
+function init(){
+for(let i=0;i<120;i++){
+particles.push(new Particle());
+}
+}
+
+function connect(){
+
+for(let a=0;a<particles.length;a++){
+
+for(let b=a;b<particles.length;b++){
+
+let dx=particles[a].x-particles[b].x;
+let dy=particles[a].y-particles[b].y;
+
+let dist=dx*dx+dy*dy;
+
+if(dist<10000){
+
+ctx.strokeStyle="rgba(56,189,248,0.2)";
+ctx.beginPath();
+ctx.moveTo(particles[a].x,particles[a].y);
+ctx.lineTo(particles[b].x,particles[b].y);
+ctx.stroke();
+
+}
+
+}
+
+}
+
+}
+
+function animate(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+for(let i=0;i<particles.length;i++){
+particles[i].update();
+particles[i].draw();
+}
+
+connect();
+requestAnimationFrame(animate);
+
+}
+
+init();
+animate();
+
+
+/* QUOTES */
+
+const quotes=[
+"Food is meant to be shared, not wasted.",
+"Your extra meal can become someone's hope.",
+"Every saved meal is a step toward ending hunger.",
+"Together we can reduce food waste."
+];
+
+let index=0;
+const quoteElement=document.getElementById("impactQuotes");
+
+function changeQuote(){
+quoteElement.style.opacity=0;
+
+setTimeout(()=>{
+quoteElement.innerText=quotes[index];
+quoteElement.style.opacity=1;
+index=(index+1)%quotes.length;
+},400);
+}
+
+changeQuote();
+setInterval(changeQuote,3000);
+
+
+/* COUNTER */
+
+let count=0;
+const target=1284;
+const counter=document.getElementById("counter");
+
+const interval=setInterval(()=>{
+
+count+=8;
+
+if(count>=target){
+count=target;
+clearInterval(interval);
+}
+
+counter.innerText=count+"+";
+
+},20);
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SeVa Donor Signup</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',Roboto,system-ui,sans-serif;
+}
+
+body{
+background:#f4f7f2;
+}
+
+/* NAVBAR */
+.navbar{
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:20px 70px;
+border-bottom:2px solid #cfe3d0;
+background:#f4f7f2;
+}
+
+.logo{
+font-size:2.5rem;
+font-weight:700;
+background:linear-gradient(45deg,#0b4f3a,#2c9e63,#7ed957);
+background-size:300%;
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+animation:logoGlow 5s infinite linear;
+}
+
+@keyframes logoGlow{
+0%{background-position:0%}
+50%{background-position:100%}
+100%{background-position:0%}
+}
+
+.nav-links{
+display:flex;
+gap:40px;
+}
+
+.nav-links a{
+text-decoration:none;
+color:#1d4235;
+font-weight:500;
+}
+
+/* MAIN CONTAINER */
+.container{
+height:90vh;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+/* CARD */
+.signup-card{
+width:850px;
+height:auto;
+min-height:500px;
+background:white;
+border-radius:20px;
+display:flex;
+overflow:hidden;
+box-shadow:0 30px 60px rgba(0,0,0,0.15);
+}
+
+/* LEFT PANEL */
+.left-panel{
+flex:1;
+background:#f4f4f4;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:40px;
+}
+
+.left-panel img{
+width:280px;
+height:280px;
+margin-bottom:20px;
+}
+
+.left-panel p{
+color:#555;
+line-height:1.6;
+}
+
+/* RIGHT PANEL */
+.right-panel{
+flex:1;
+padding:40px;
+background:linear-gradient(135deg,#d9ddff,#cfe2ff);
+display:flex;
+flex-direction:column;
+gap:15px;
+}
+
+.right-panel h2{
+font-size:28px;
+margin-bottom:10px;
+color:#0b4f3a;
+}
+
+/* INPUT BOX */
+.input-box{
+display:flex;
+align-items:center;
+background:white;
+padding:12px;
+border-radius:8px;
+border:1px solid #e0e0e0;
+}
+
+.input-box i{
+margin-right:10px;
+color:#888;
+width:20px;
+}
+
+.input-box input, .input-box textarea{
+border:none;
+outline:none;
+width:100%;
+font-size:14px;
+background:transparent;
+font-family:inherit;
+}
+
+.input-box textarea{
+resize:vertical;
+min-height:60px;
+}
+
+/* SIGNUP BUTTON */
+.signup-btn{
+padding:14px;
+border:none;
+border-radius:10px;
+background:#2c9e63;
+color:white;
+font-weight:bold;
+cursor:pointer;
+transition:.3s;
+font-size:16px;
+margin-top:10px;
+}
+
+.signup-btn:hover{
+background:#0b4f3a;
+}
+
+/* LOGIN TEXT */
+.login-text{
+text-align:center;
+margin-top:15px;
+font-size:14px;
+}
+
+.login-text a{
+text-decoration:none;
+font-weight:bold;
+color:#0b4f3a;
+}
+
+.error{
+color:#ff0000;
+font-size:14px;
+margin-top:5px;
+text-align:center;
+}
+</style>
+
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+<div class="logo">SeVa</div>
+<div class="nav-links">
+<a href="main.html">Home</a>
+<a href="main.html#about">About</a>
+<a href="main.html#what">Our Solution</a>
+<a href="main.html#mission">Why SeVa Exists</a>
+</div>
+</nav>
+
+<!-- SIGNUP SECTION -->
+<div class="container">
+<div class="signup-card">
+
+<!-- LEFT PANEL -->
+<div class="left-panel">
+<img src="abc1.gif" alt="Food Donation Animation">
+<p>
+Share food. Reduce waste.<br>
+Make a difference with SeVa.
+</p>
+</div>
+
+<!-- RIGHT PANEL -->
+<div class="right-panel">
+<h2>Create Your Safe Space</h2>
+
+<!-- IMPORTANT: Added form with method POST and action to your PHP file -->
+<form method="POST" action="donor_signup.php">
+
+<div class="input-box">
+<i class="fa fa-user"></i>
+<input type="text" name="name" placeholder="Your Name" required>
+</div>
+
+<div class="input-box">
+<i class="fa fa-phone"></i>
+<input type="text" name="contact" placeholder="Contact Number">
+</div>
+
+<div class="input-box">
+<i class="fa fa-map-marker"></i>
+<textarea name="address" placeholder="Your Address" rows="2"></textarea>
+</div>
+
+<div class="input-box">
+<i class="fa fa-envelope"></i>
+<input type="email" name="email" placeholder="Email Address" required>
+</div>
+
+<div class="input-box">
+<i class="fa fa-lock"></i>
+<input type="password" name="password" placeholder="Password" required>
+</div>
+
+<div class="input-box">
+<i class="fa fa-lock"></i>
+<input type="password" name="confirm_password" placeholder="Confirm Password" required>
+</div>
+
+<button type="submit" class="signup-btn">Sign Up</button>
+
+</form>
+
+<div class="login-text">
+Already have an account?
+<a href="donor_login.html">Login</a>
+</div>
+</div>
+
+</div>
+</div>
+
+</body>
+</html>

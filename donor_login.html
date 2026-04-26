@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SeVa Donor Login</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',Roboto,system-ui,sans-serif;
+}
+
+body{
+background:#f4f7f2;
+}
+
+/* NAVBAR */
+
+.navbar{
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:20px 70px;
+border-bottom:2px solid #cfe3d0;
+background:#f4f7f2;
+}
+
+.logo{
+font-size:2.5rem;
+font-weight:700;
+
+background:linear-gradient(45deg,#0b4f3a,#2c9e63,#7ed957);
+background-size:300%;
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+
+animation:logoGlow 5s infinite linear;
+}
+
+@keyframes logoGlow{
+0%{background-position:0%}
+50%{background-position:100%}
+100%{background-position:0%}
+}
+
+.nav-links{
+display:flex;
+gap:40px;
+}
+
+.nav-links a{
+text-decoration:none;
+color:#1d4235;
+font-weight:500;
+}
+
+/* MAIN CONTAINER */
+
+.container{
+height:90vh;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+/* CARD */
+
+.login-card{
+width:850px;
+height:500px;
+background:white;
+border-radius:20px;
+display:flex;
+overflow:hidden;
+
+box-shadow:0 30px 60px rgba(0,0,0,0.15);
+}
+
+/* LEFT PANEL */
+
+.left-panel{
+flex:1;
+background:#f4f4f4;
+
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+text-align:center;
+
+padding:40px;
+}
+
+.left-panel img{
+width:320px;
+height:320px;
+margin-bottom:20px;
+}
+
+.left-panel p{
+color:#555;
+line-height:1.6;
+}
+
+/* RIGHT PANEL */
+
+.right-panel{
+flex:1;
+padding:50px;
+
+background:linear-gradient(135deg,#d9ddff,#cfe2ff);
+
+display:flex;
+flex-direction:column;
+gap:18px;
+}
+
+.right-panel h2{
+font-size:28px;
+margin-bottom:10px;
+}
+
+/* INPUT BOX */
+
+.input-box{
+display:flex;
+align-items:center;
+
+background:white;
+padding:12px;
+border-radius:8px;
+}
+
+.input-box i{
+margin-right:10px;
+color:#888;
+}
+
+.input-box input{
+border:none;
+outline:none;
+width:100%;
+font-size:14px;
+}
+
+/* LOGIN BUTTON */
+
+.login-btn{
+padding:12px;
+border:none;
+border-radius:10px;
+
+background:#8fa8ff;
+color:white;
+
+font-weight:bold;
+cursor:pointer;
+
+transition:.3s;
+}
+
+.login-btn:hover{
+background:#6e8df5;
+}
+
+/* SIGNUP TEXT */
+
+.signup-text{
+text-align:center;
+margin-top:10px;
+font-size:14px;
+}
+
+.signup-text a{
+text-decoration:none;
+font-weight:bold;
+color:#333;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+<div class="logo">SeVa</div>
+
+<div class="nav-links">
+<a href="mainf.html">Home</a>
+<a href="mainf.html">About</a>
+<a href="mainf.html">Our Solution</a>
+<a href="mainf.html">Why SeVa Exists</a>
+</div>
+
+</nav>
+
+<!-- LOGIN SECTION -->
+
+<div class="container">
+
+<div class="login-card">
+
+<!-- LEFT PANEL -->
+
+<div class="left-panel">
+
+<img src="abc1.gif" alt="Food Donation Animation">
+
+<p>
+Welcome back to SeVa.<br>
+Continue sharing food and spreading hope.
+</p>
+
+</div>
+
+<!-- RIGHT PANEL -->
+
+<div class="right-panel">
+
+<h2>Welcome Back</h2>
+
+<!-- FIXED: Added form with correct action and input names -->
+<form method="POST" action="donor_login.php">
+<div class="input-box">
+<i class="fa fa-envelope"></i>
+<input type="email" name="email" placeholder="Email Address" required>
+</div>
+
+<div class="input-box">
+<i class="fa fa-lock"></i>
+<input type="password" name="password" placeholder="Password" required>
+</div>
+
+<button type="submit" class="login-btn">
+Log In
+</button>
+</form>
+
+<div class="signup-text">
+Don't have an account?
+<a href="donor_signup.html">Sign Up</a>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>

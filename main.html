@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SeVa · Food Waste Management</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',Roboto,system-ui,sans-serif;
+}
+
+body{
+background:#f4f7f2;
+color:#1e2f23;
+scroll-behavior:smooth;
+}
+
+/* NAVBAR */
+
+.navbar{
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:20px 70px;
+border-bottom:2px solid #cfe3d0;
+background:#f4f7f2;
+position: relative;
+}
+
+.logo{
+font-size:2.5rem;
+font-weight:700;
+background:linear-gradient(45deg,#0b4f3a,#2c9e63,#7ed957);
+background-size:300%;
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+animation:logoGlow 5s infinite linear;
+}
+
+@keyframes logoGlow{
+0%{background-position:0%}
+50%{background-position:100%}
+100%{background-position:0%}
+}
+
+.nav-links{
+display:flex;
+gap:40px;
+}
+
+.nav-links a{
+text-decoration:none;
+color:#1d4235;
+font-weight:500;
+}
+
+.nav-right{
+display:flex;
+gap:10px;
+position: relative;
+}
+
+.auth-btn{
+padding:8px 18px;
+border-radius:40px;
+border:2px solid #0b4f3a;
+background:white;
+color:#0b4f3a;
+font-weight:600;
+cursor:pointer;
+transition: 0.3s;
+}
+
+.auth-btn:hover {
+transform: scale(1.05);
+}
+
+.signup{
+background:#e27c3d;
+border:none;
+color:white;
+}
+
+/* Role Menu Dropdown */
+.role-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    padding: 20px;
+    display: none;
+    z-index: 1000;
+    min-width: 250px;
+    margin-top: 10px;
+}
+
+.role-menu.active {
+    display: block;
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.role-menu h3 {
+    color: #0b4f3a;
+    margin-bottom: 15px;
+    text-align: center;
+    font-size: 1.2rem;
+}
+
+.role-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.role-option {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 12px 15px;
+    border: none;
+    background: #f8f9fa;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+    width: 100%;
+    text-align: left;
+    font-size: 1rem;
+}
+
+.role-option:hover {
+    background: #e8f5e9;
+    transform: translateX(5px);
+}
+
+.role-option i {
+    font-size: 1.3rem;
+    color: #2c9e63;
+    width: 25px;
+}
+
+.role-option span {
+    color: #1e2f23;
+    font-weight: 500;
+}
+
+.role-option small {
+    color: #718096;
+    font-size: 0.8rem;
+    margin-left: auto;
+}
+
+.role-divider {
+    height: 1px;
+    background: #e2e8f0;
+    margin: 10px 0;
+}
+
+/* HERO */
+
+.hero{
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 120px;
+gap:40px;
+}
+
+.hero-left{
+flex:1;
+max-width:550px;
+}
+
+.spooky{
+font-size:3.2rem;
+font-weight:800;
+margin-bottom:30px;
+background:linear-gradient(45deg,#0b4f3a,#2c9e63,#7ed957);
+background-size:300%;
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+animation:gradientMove 6s linear infinite,floatText 4s ease-in-out infinite;
+}
+
+@keyframes gradientMove{
+0%{background-position:0%}
+100%{background-position:100%}
+}
+
+@keyframes floatText{
+0%{transform:translateY(0)}
+50%{transform:translateY(-6px)}
+100%{transform:translateY(0)}
+}
+
+.hero-desc{
+font-size:1.2rem;
+line-height:1.7;
+color:#3d6249;
+margin-bottom:35px;
+}
+
+.donate-btn{
+background:#e27c3d;
+border:none;
+color:white;
+font-size:1.2rem;
+padding:16px 40px;
+border-radius:60px;
+cursor:pointer;
+font-weight:700;
+display:inline-flex;
+align-items:center;
+gap:10px;
+transition: 0.3s;
+}
+
+.donate-btn:hover {
+    transform: scale(1.05);
+    background: #c96f2c;
+}
+
+.hero-right img{
+width:520px;
+border-radius:25px;
+box-shadow:0 25px 50px rgba(0,0,0,0.15),25px 25px 0 #d2e8d2;
+animation:heroImage 6s ease-in-out infinite;
+}
+
+@keyframes heroImage{
+0%{transform:translateY(0)}
+50%{transform:translateY(-18px)}
+100%{transform:translateY(0)}
+}
+
+/* ABOUT */
+
+.about{
+padding:120px;
+}
+
+.about-container{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:80px;
+}
+
+.about-left img{
+width:520px;
+border-radius:25px;
+box-shadow:0 25px 50px rgba(0,0,0,0.15),25px 25px 0 #d2e8d2;
+}
+
+.about-right h2{
+font-size:2.6rem;
+color:#0b4f3a;
+margin-bottom:20px;
+}
+
+.about-right p{
+font-size:1.15rem;
+line-height:1.8;
+color:#4b6357;
+}
+
+/* WHAT WE DO */
+
+.what{
+padding:120px;
+text-align:center;
+}
+
+.what-title{
+font-size:2.6rem;
+color:#0b4f3a;
+margin-bottom:60px;
+}
+
+.what-container{
+display:flex;
+justify-content:center;
+gap:60px;
+flex-wrap:wrap;
+}
+
+.what-card{
+width:300px;
+background:white;
+padding:40px;
+border-radius:20px;
+box-shadow:0 20px 40px rgba(0,0,0,0.08);
+transition:0.3s;
+}
+
+.what-card:hover{
+transform:translateY(-10px);
+}
+
+.what-card i{
+font-size:42px;
+color:#2c9e63;
+margin-bottom:20px;
+}
+
+/* WHY SEVA EXISTS */
+
+.mission{
+padding:120px;
+}
+
+.mission h2{
+font-size:3rem;
+color:#2c9e63;
+font-weight:800;
+margin-bottom:30px;
+}
+
+.mission-container{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:80px;
+}
+
+.problem-list{
+display:flex;
+flex-direction:column;
+gap:20px;
+}
+
+.problem-btn{
+padding:16px 22px;
+border:none;
+background:white;
+border-radius:12px;
+cursor:pointer;
+font-weight:600;
+box-shadow:0 10px 20px rgba(0,0,0,0.08);
+transition: 0.3s;
+}
+
+.problem-btn:hover {
+    transform: translateX(5px);
+}
+
+.problem-btn.active{
+background:#2c9e63;
+color:white;
+}
+
+.mission-right img{
+width:500px;
+border-radius:20px;
+}
+
+/* IMPACT */
+
+.impact{
+padding:120px;
+display:flex;
+justify-content:center;
+}
+
+.impact-container{
+display:flex;
+gap:80px;
+max-width:1100px;
+}
+
+.heart{
+font-size:32px;
+margin-bottom:10px;
+}
+
+.counter{
+font-size:4rem;
+font-weight:800;
+margin:20px 0;
+}
+
+.quote-box{
+background:#f1f1f1;
+padding:40px;
+border-radius:16px;
+max-width:420px;
+line-height:1.6;
+}
+
+/* FOOTER */
+
+.footer{
+padding:120px 20px;
+text-align:center;
+}
+
+.footer-btn{
+padding:16px 40px;
+border:none;
+border-radius:40px;
+background:white;
+cursor:pointer;
+box-shadow:0 10px 25px rgba(0,0,0,0.12);
+transition: 0.3s;
+}
+
+.footer-btn:hover {
+    background: #2c9e63;
+    color: white;
+    transform: scale(1.05);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav class="navbar">
+
+<div class="logo">SeVa</div>
+
+<div class="nav-links">
+<a href="#about">About</a>
+<a href="#what">Our Solution</a>
+<a href="#mission">Why SeVa Exists</a>
+</div>
+
+<div class="nav-right">
+<button class="auth-btn signup" onclick="toggleRoleMenu('signup')">Sign Up</button>
+<button class="auth-btn" onclick="toggleRoleMenu('login')">Sign In</button>
+
+<!-- Role Selection Menu -->
+<div class="role-menu" id="roleMenu">
+    <h3 id="menuTitle">Select Role</h3>
+    <div class="role-options">
+        <button class="role-option" onclick="redirectTo('donor')">
+            <i class="fas fa-user"></i>
+            <span>Donor</span>
+            <small>Restaurants & Individuals</small>
+        </button>
+        <button class="role-option" onclick="redirectTo('ngo')">
+            <i class="fas fa-building"></i>
+            <span>NGO</span>
+            <small>Non-Profit Organizations</small>
+        </button>
+        <button class="role-option" onclick="redirectTo('admin')">
+            <i class="fas fa-crown"></i>
+            <span>Admin</span>
+            <small>Platform Administrators</small>
+        </button>
+        <button class="role-option" onclick="redirectTo('delivery')">
+            <i class="fas fa-truck"></i>
+            <span>Delivery</span>
+            <small>Delivery Personnel</small>
+        </button>
+        <div class="role-divider"></div>
+        <button class="role-option" onclick="closeMenu()">
+            <i class="fas fa-times"></i>
+            <span>Cancel</span>
+        </button>
+    </div>
+</div>
+</div>
+
+</nav>
+
+<section class="hero" id="hero">
+
+<div class="hero-left">
+
+<h1 class="spooky">Waste Less. Feed More.</h1>
+
+<p class="hero-desc">
+SeVa helps connect donors, NGOs, and volunteers to distribute surplus food.
+</p>
+
+<button class="donate-btn" onclick="window.location.href='donor_signup.html'">
+<i class="fa-solid fa-hand-holding-heart"></i> Donate Now
+</button>
+
+</div>
+
+<div class="hero-right">
+<img src="food.png">
+</div>
+
+</section>
+
+<section class="about" id="about">
+
+<div class="about-container">
+
+<div class="about-left">
+<img src="about.png">
+</div>
+
+<div class="about-right">
+
+<h2>About SeVa</h2>
+
+<p>
+SeVa connects food donors, NGOs, and volunteers to redistribute surplus food.
+</p>
+
+<p>
+Our goal is to reduce food waste and help communities facing hunger.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="what" id="what">
+
+<h2 class="what-title">Our Solution</h2>
+
+<div class="what-container">
+
+<div class="what-card">
+<i class="fa-solid fa-utensils"></i>
+<h3>Food Donation</h3>
+<p>Restaurants donate surplus food.</p>
+</div>
+
+<div class="what-card">
+<i class="fa-solid fa-truck"></i>
+<h3>Food Collection</h3>
+<p>Volunteers collect food safely.</p>
+</div>
+
+<div class="what-card">
+<i class="fa-solid fa-hand-holding-heart"></i>
+<h3>Food Distribution</h3>
+<p>NGOs distribute food to people in need.</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="mission" id="mission">
+
+<div class="mission-container">
+
+<div>
+
+<h2>Why SeVa Exists</h2>
+
+<div class="problem-list">
+
+<button class="problem-btn active" data-img="crisis.png">Food Waste Crisis</button>
+<button class="problem-btn" data-img="gap.png">Donation Gap</button>
+<button class="problem-btn" data-img="hunger.png">Hunger & Food Insecurity</button>
+
+</div>
+
+</div>
+
+<div class="mission-right">
+<img id="problemImage" src="crisis.png">
+</div>
+
+</div>
+
+</section>
+
+<section class="impact">
+
+<div class="impact-container">
+
+<div>
+
+<div class="heart">❤️</div>
+
+<h2>Reducing food waste and sharing hope.</h2>
+
+<div class="counter" id="mealCounter">0+</div>
+
+<p>Meals shared and counting!</p>
+
+</div>
+
+<div class="quote-box">
+
+<p id="quoteText">
+"Every meal shared is a step toward a world where no food is wasted and no one goes hungry."
+</p>
+
+<b id="quoteAuthor">— SeVa Community</b>
+
+</div>
+
+</div>
+
+</section>
+
+<footer class="footer">
+
+<p>Start sharing food and spreading hope today.</p>
+
+<br>
+
+<button class="footer-btn" onclick="scrollToHero()">Donate Food</button>
+
+<p style="margin-top:40px;">
+© 2026 SeVa Food Waste Management
+</p>
+
+</footer>
+
+<script>
+
+let currentAction = 'signup'; // 'signup' or 'login'
+
+function scrollToHero(){
+document.getElementById("hero").scrollIntoView({
+behavior:"smooth"
+});
+}
+
+function toggleRoleMenu(action) {
+    const menu = document.getElementById('roleMenu');
+    currentAction = action;
+    
+    // Update menu title
+    document.getElementById('menuTitle').textContent = 
+        action === 'signup' ? 'Sign Up as' : 'Login as';
+    
+    // Toggle menu
+    menu.classList.toggle('active');
+}
+
+function closeMenu() {
+    document.getElementById('roleMenu').classList.remove('active');
+}
+
+function redirectTo(role) {
+    const page = currentAction === 'signup' ? 'signup' : 'login';
+    
+    // Close the menu
+    closeMenu();
+    
+    // Redirect to appropriate page
+    switch(role) {
+        case 'donor':
+            window.location.href = `donor_signup.html`;
+            break;
+        case 'ngo':
+            window.location.href = `ngo_signup.html`;
+            break;
+        case 'admin':
+            window.location.href = `admin_signup.html`;
+            break;
+        case 'delivery':
+            window.location.href = `delivery_signup.html`;
+            break;
+    }
+}
+
+// Close menu when clicking outside
+document.addEventListener('click', function(event) {
+    const menu = document.getElementById('roleMenu');
+    const signupBtn = document.querySelector('.signup');
+    const loginBtn = document.querySelector('.auth-btn:not(.signup)');
+    
+    if (!menu.contains(event.target) && 
+        !signupBtn.contains(event.target) && 
+        !loginBtn.contains(event.target)) {
+        menu.classList.remove('active');
+    }
+});
+
+/* IMAGE SWITCH */
+
+const buttons=document.querySelectorAll(".problem-btn");
+const image=document.getElementById("problemImage");
+
+buttons.forEach(btn=>{
+btn.addEventListener("click",()=>{
+buttons.forEach(b=>b.classList.remove("active"));
+btn.classList.add("active");
+image.src=btn.dataset.img;
+});
+});
+
+/* COUNTER */
+
+let count=0;
+const target=1500;
+const counter=document.getElementById("mealCounter");
+
+const interval=setInterval(()=>{
+
+count++;
+
+counter.innerText=count+"+";
+
+if(count>=target){
+clearInterval(interval);
+}
+
+},2);
+
+/* ROTATING QUOTES */
+
+const quotes=[
+{
+text:"Every meal shared is a step toward a world where no food is wasted and no one goes hungry.",
+author:"— SeVa Community"
+},
+{
+text:"SeVa helped our organization distribute surplus food quickly and reach families who needed it most.",
+author:"— Sampati Dotasara"
+},
+{
+text:"Food should nourish people, not landfills.",
+author:"— Volunteer Partner"
+}
+];
+
+let index=0;
+
+setInterval(()=>{
+index=(index+1)%quotes.length;
+document.getElementById("quoteText").innerText=quotes[index].text;
+document.getElementById("quoteAuthor").innerText=quotes[index].author;
+},4000);
+
+</script>
+
+</body>
+</html>
